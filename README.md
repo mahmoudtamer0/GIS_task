@@ -76,27 +76,33 @@ Node.js , React.js, PostgreSql + PostGIS, Vitest - Supertest
                 └── FeatureModal.jsx
 ```
 
+# تنزيل وتشغيل المشروع
 
-# تنزيل و تشغيل المشروع
+## 1) تنزيل المشروع
 
-git clone :
-cd 
+```bash
+git clone https://github.com/mahmoudtamer0/GIS_task
+cd GIS_task
+```
 
-إعداد قاعدة البيانات:
+## 2) إعداد قاعدة البيانات
 
-اعمل db جديدة علي pgAdmin او psql
+اعمل db جديدة على pgAdmin أو psql.
 
+## 3) تشغيل الـ Backend
 
+```bash
 cd backend
 npm install
 cp .env.example .env
+```
 
 ```env
 PORT=5000
 DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/gis_task
 ```
 
-# بعدها شغل migration عشان الجداول تتعمل
+بعدها شغّل الـ migration عشان الجداول تتعمل:
 
 ```bash
 npm run migrate
@@ -110,7 +116,7 @@ npm run dev
 
 السيرفر هيشتغل على `http://localhost:5000`، والـ API على `http://localhost:5000/api/v1/features`.
 
-### 4) تشغيل الـ Frontend
+## 4) تشغيل الـ Frontend
 
 في terminal تاني:
 
@@ -130,17 +136,19 @@ VITE_API_URL=http://localhost:5000/api/v1
 npm run dev
 ```
 
-وافتح `http://localhost:5173` في كروم
+وافتح `http://localhost:5173` في كروم.
 
-
-### 5) تشغيل الاختبارات
+## 5) تشغيل الاختبارات
 
 ```bash
 cd backend
 npm test
 ```
 
-لازم تكون ال database اتعملت الاول و عملت npm migrate
+لازم تكون الـ database اتعملت الأول وعملت `npm run migrate`.
 
+---
 
-شكرا واتمني انو يعجب حضرتك, محمود تامر
+شكرًا، وأتمنى إنه يعجب حضرتك.
+
+محمود تامر
