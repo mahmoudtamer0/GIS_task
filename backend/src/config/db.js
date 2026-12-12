@@ -11,6 +11,9 @@ const pool = new Pool({
     min: 10,
     idleTimeoutMillis: 60000,
     connectionTimeoutMillis: 5000,
+    ssl: process.env.DATABASE_URL?.includes("sslmode=require")
+        ? { rejectUnauthorized: false }
+        : false,
 });
 
 
