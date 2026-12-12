@@ -6,7 +6,7 @@
 future work: caching , auth system 
 
 التقنيات: 
-Node.js , React.js, PostgreSql + PostGIS, Vitest - Supertest
+Node.js , React.js, PostgreSql + PostGIS, Leaflet, react-leaflet, Vitest - Supertest 
 
 هيكل المشروع : 
 
