@@ -6,33 +6,37 @@ Node.js , React.js, PostgreSql + PostGIS, Vitest - Supertest
 
 هيكل المشروع : 
 
+## هيكل المشروع
+
+```
+├── README.md
 ├── backend/
-│   ├── .env.example             أسماء متغيرات البيئة المطلوبة
+│   ├── .env.example
 │   ├── package.json
 │   ├── src/
-│   │   ├── server.js           
-│   │   ├── app.js              
+│   │   ├── server.js
+│   │   ├── app.js
 │   │   ├── config/
 │   │   │   └── db.js
 │   │   ├── migrations/
-│   │   │   ├── 001_create_features_spatial.sql   الجدول + فهرس GIST
-│   │   │   └── migrate.js       بيطبّق ملفات SQL مرة واحدة لكل ملف
+│   │   │   ├── 001_create_features_spatial.sql   # table + GIST index
+│   │   │   └── migrate.js                        # runs each SQL file once
 │   │   ├── routes/
 │   │   │   └── feature.routes.js
 │   │   ├── controllers/
 │   │   │   └── feature.controller.js
 │   │   ├── services/
-│   │   │   └── feature.service.js
+│   │   │   └── feature.service.js                # SQL + PostGIS queries
 │   │   ├── validators/
-│   │   │   └── feature.validator.js  بيتاكد من ال data ب JOI
+│   │   │   └── feature.validator.js              # Joi schemas
 │   │   ├── middlewares/
-│   │   │   ├── validate.middleware.js  تشغيل الـ Joi على body/query/params
-│   │   │   └── error.middleware.js     global error handler
+│   │   │   ├── validate.middleware.js            # runs Joi on body/query/params
+│   │   │   └── error.middleware.js               # global error handler
 │   │   └── utils/
-│   │       ├── ApiError.js             error class
-│   │       └── catchAsync.js           بيمسك أخطاء الدوال async
+│   │       ├── ApiError.js
+│   │       └── catchAsync.js
 │   └── tests/
-│       └── features.test.js     اختبارات الـ API (Vitest + Supertest)
+│       └── features.test.js                      # Vitest + Supertest
 └── frontend/
     ├── .env.example
     ├── index.html
@@ -41,34 +45,36 @@ Node.js , React.js, PostgreSql + PostGIS, Vitest - Supertest
         ├── App.jsx
         ├── App.css
         ├── index.css
+        ├── styles/
+        │   └── theme.css                         # primary color lives here
         ├── api/
-        │   └── features.js      مكان واحد لل api 
-
+        │   └── features.js                       # all API calls in one place
         ├── utils/
-        │   ├── geo.js          
-
+        │   ├── geo.js                            # map bounds -> bbox string
+        │   └── theme.js                          # read CSS variables
         ├── hooks/
-        │   ├── useFeatures.js       
-        │   ├── useFilters.js          
-        │   ├── useDebounce.js       
-        │   ├── useDrawing.js        
-        │   ├── useCreateFeature.js  
-        │   ├── useUpdateFeature.js  
-        │   └── useFeatureActions.js 
+        │   ├── useFeatures.js
+        │   ├── useFilters.js
+        │   ├── useDebounce.js
+        │   ├── useDrawing.js
+        │   ├── useCreateFeature.js
+        │   ├── useUpdateFeature.js
+        │   └── useFeatureActions.js
         └── components/
-            ├── mapView/  اجزاء الخريطة كلها
-            │   ├── MapView.jsx       
-            │   ├── BoundsWatcher.jsx 
-            │   ├── FlyToSelected.jsx 
-            │   ├── ClickHandler.jsx 
-            │   ├── FeaturesLayer.jsx 
-            │   └── DraftLayer.jsx    
+            ├── mapView/
+            │   ├── MapView.jsx
+            │   ├── BoundsWatcher.jsx
+            │   ├── FlyToSelected.jsx
+            │   ├── ClickHandler.jsx
+            │   ├── FeaturesLayer.jsx
+            │   └── DraftLayer.jsx
             ├── sidebar/
-            │   └── Sidebar.jsx      
+            │   └── Sidebar.jsx
             ├── toolbar/
-            │   └── Toolbar.jsx      
+            │   └── Toolbar.jsx
             └── featureModal/
-                └── FeatureModal.jsx 
+                └── FeatureModal.jsx
+```
 
 
 # تنزيل و تشغيل المشروع
