@@ -1,6 +1,10 @@
 # GIS Feature Manager Task
 مشروع FUll-Stack بيسمح انك ترسم Point ,LineString , Polygon وتحفظهم و تعدل عليهم
 
+معملتش auth system عشان مكنش مطلوب فالتاسك و مرضتش اعملو عشان معقدش الموضوع ويبقي المطلوب فال task بس
+
+future work: caching , auth system 
+
 التقنيات: 
 Node.js , React.js, PostgreSql + PostGIS, Vitest - Supertest
 
