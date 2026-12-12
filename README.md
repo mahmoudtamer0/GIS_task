@@ -90,3 +90,57 @@ cd
 cd backend
 npm install
 cp .env.example .env
+
+```env
+PORT=5000
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/gis_task
+```
+
+# بعدها شغل migration عشان الجداول تتعمل
+
+```bash
+npm run migrate
+```
+
+وبعدين شغّل السيرفر:
+
+```bash
+npm run dev
+```
+
+السيرفر هيشتغل على `http://localhost:5000`، والـ API على `http://localhost:5000/api/v1/features`.
+
+### 4) تشغيل الـ Frontend
+
+في terminal تاني:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+```
+
+```env
+VITE_API_URL=http://localhost:5000/api/v1
+```
+
+وشغّله:
+
+```bash
+npm run dev
+```
+
+وافتح `http://localhost:5173` في كروم
+
+
+### 5) تشغيل الاختبارات
+
+```bash
+cd backend
+npm test
+```
+
+لازم تكون ال database اتعملت الاول و عملت npm migrate
+
+
+شكرا واتمني انو يعجب حضرتك, محمود تامر
