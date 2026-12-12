@@ -1,0 +1,21 @@
+.app {
+  display: flex;
+  height: 100%;
+}
+
+.map-area {
+  flex: 1;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .map-area {
+    order: -1;
+    flex: 1;
+    min-height: 0;
+  }
+}
