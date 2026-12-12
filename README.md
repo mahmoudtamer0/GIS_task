@@ -1,5 +1,5 @@
 # GIS Feature Manager Task
-مشروع FUll-Stack بيسمح انك ترسم Point ,LineString , Polygon وتحفظهم و تعدل عليهم
+مشروع Full-Stack بيسمح انك ترسم Point ,LineString , Polygon وتحفظهم و تعدل عليهم
 
 معملتش auth system عشان مكنش مطلوب فالتاسك و مرضتش اعملو عشان معقدش الموضوع ويبقي المطلوب فال task بس
 
