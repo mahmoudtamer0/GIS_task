@@ -26,7 +26,7 @@ const apiLimiter = rateLimit({
 app.use(apiLimiter)
 app.use("/api/v1/features", featureRoutes);
 app.use('/api/v1', (req, res) => {
-    res.status(404).json({ status: "fail", message: "Route not found" });
+    res.status(200).json({ status: "success", message: "welcome" });
 });
 
 app.use(globalErrorHandler);
